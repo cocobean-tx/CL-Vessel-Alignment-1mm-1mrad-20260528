@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="generator" content="EUV PF Alignment Documentation Tool">
+<title>EUV收集镜PF点对准装调方案 · 版本① (±1 mm/±1 mrad，CL可见光高反)</title>
+<style>
+  body { font-family: '微软雅黑', '宋体', SimSun, sans-serif; font-size: 11pt; line-height: 1.8; color: #000; max-width: 210mm; margin: auto; padding: 20px; }
+  h1 { font-size: 18pt; font-weight: bold; text-align: center; margin: 24pt 0 12pt 0; page-break-before: always; }
+  h2 { font-size: 14pt; font-weight: bold; margin: 18pt 0 10pt 0; border-bottom: 2px solid #333; padding-bottom: 4pt; }
+  h3 { font-size: 12pt; font-weight: bold; margin: 14pt 0 8pt 0; }
+  h4 { font-size: 11pt; font-weight: bold; margin: 10pt 0 6pt 0; }
+  p { margin: 6pt 0; text-align: justify; }
+  table { border-collapse: collapse; width: 100%; margin: 10pt 0; font-size: 10pt; }
+  th, td { border: 1px solid #000; padding: 4pt 6pt; vertical-align: top; }
+  th { background-color: #ddd; font-weight: bold; text-align: center; }
+  ul, ol { margin: 6pt 0 6pt 24pt; }
+  li { margin: 3pt 0; }
+  .note { background-color: #f5f5f5; border-left: 4px solid #666; padding: 8pt 12px; margin: 10pt 0; }
+  .spec-table th:first-child { width: 22%; }
+  .task-table th:nth-child(1) { width: 5%; }
+  .task-table th:nth-child(2) { width: 8%; }
+  .task-table th:nth-child(3) { width: 12%; }
+  .task-table th:nth-child(4) { width: 42%; }
+  .task-table th:nth-child(5) { width: 12%; }
+  .task-table th:nth-child(6) { width: 8%; }
+  .task-table th:nth-child(7) { width: 6%; }
+  .task-table th:nth-child(8) { width: 7%; }
+  .highlight { font-weight: bold; }
+  .formula { font-family: 'Cambria Math', 'Times New Roman', serif; font-style: italic; background: #f0f0f0; padding: 2pt 6pt; }
+</style>
+</head>
+<body>
+
+<h1>EUV光源多层钼硅膜收集镜与腔体PF点对准装调方案</h1>
+<p style="text-align:center;font-weight:bold;">基于PSM、定心球面镜、PF靶球及平行双V槽+销钉定位的可见光装调工艺</p>
+<p style="text-align:center;">文档密级：内部 · 版本：V1.0 · 精度版本①：位置 ≤ ±1 mm，姿态 ≤ ±1 mrad · 日期：2026-05-27</p>
+
+<h2>1. 方案总述与目标</h2>
+<p>本方案的最终对准目标是使收集镜（CL）的光学PF点与光源腔体的真实PF点重合，并精确获取该PF点的空间坐标，为后续锡滴打靶实验提供关键输入。光源腔体在整个过程中完全固定，收集镜通过两个平行V槽加一个销钉实现高精度定位安装。本方案假设收集镜已镀有对635 nm可见光高反射的膜层（反射率≥80%），因此可见光可直接经CL反射后形成完整的共轭光路，从而采用更直接的自准直共焦法进行PF点定位。</p>
+<p>核心装调逻辑：①将定心球面镜通过转接工装安装于收集镜接口（平行双V槽+销钉），利用PSM共焦标定腔体IF点，锁定PSM后拆除球面镜及工装；②收集镜以相同方式安装于同一V槽接口，其PF点与腔体设计PF点基本重合（偏差由V槽定位精度及离线标定保证）；③将PF靶球移入光路，基于IF→PF共轭关系，调节靶球X/Y位置使PSM中光斑居中，然后沿Z轴往复精细调节，直至观察到光斑最小且居中，此时靶球球心即与收集镜PF点精确重合，锁定靶球并记录空间坐标；④锁紧收集镜并复测。整个过程以光斑图像为唯一判据，不依赖位移台读数或设计值计算。</p>
+
+<h2>2. PF点定位判据的原理说明</h2>
+<p>在本方案中，CL镀有可见光高反射膜层，因此整个自准直光路完整闭合：PSM出射会聚光→聚焦于IF点→发散球面波→收集镜反射→会聚至CL的PF点→照射靶球→靶球球面反射→原路返回→PSM成像。该光路构成一套双程共焦系统，IF与PF互为CL的共轭点。</p>
+<p>当靶球球心恰好位于PF点时，入射到靶球表面的会聚球面波的曲率中心与靶球球心重合，反射波前严格原路返回，在PSM像面形成衍射极限艾里斑（光斑最小）。当靶球球心偏离PF点时，球面波曲率中心与靶球球心不重合，反射波前产生离焦和球差，返回光斑必然变大。因此，<span class="highlight">光斑尺寸对靶球球心的轴向偏移存在唯一且尖锐的极小值，该极小值恰好对应靶球球心位于CL的PF点</span>。操作中仅需先调XY使光斑居中，再沿Z轴往复微调至光斑最小，即完成PF点精确定位。此方法无需离线标定，可实时闭环完成。</p>
+
+<h2>3. 关键器件定义与功能</h2>
+<table>
+<tr><th>器件名称</th><th>核心功能</th><th>安装约束与工作条件</th></tr>
+<tr><td>PSM（点光源显微仪）</td><td>提供高精度点光源并接收反射光斑，建立空间基准光轴。</td><td>固定于稳定基座，全程位置不变。物方NA根据精度需求，工作距离由机械几何确定。内置调焦及精密平移台。</td></tr>
+<tr><td>PSM调节机构（三维平移台+角位移台）</td><td>用于粗调和精调PSM的姿态与位置，使其聚焦点对准IF点并锁定。</td><td>安装于PSM固定工装与基座之间。需具备X/Y/Z平移（≥±10 mm）及俯仰/偏摆调节（≥±5°），分辨率≤10 μm/0.01°，锁紧后漂移≤2 μm/0.002°。</td></tr>
+<tr><td>PF靶球精密三维位移台</td><td>支撑并精确移动PF靶球至腔体PF点，提供微米级定位。</td><td>负载≥100 g，行程≥±5 mm，分辨率≤1 μm，重复定位精度≤0.5 μm，三轴正交偏差≤10″，带机械锁紧机构。</td></tr>
+<tr><td>定心球面镜</td><td>安装于收集镜接口（通过转接工装），其球心与腔体理论IF点重合。阶段一共焦标定腔体真实IF点后拆除。</td><td>凹球面反射镜。曲率半径R由接口几何和IF点位置直接决定，口径Ds由R和PSM物方NA决定。球面度≤λ/10，镀635 nm高反膜。</td></tr>
+<tr><td>PF高反射靶球</td><td>作为腔体PF点的物理标记。通过自准直共焦法（寻找最小光斑）定位。</td><td>凸球面，直径10~15 mm（典型12 mm），球度≤0.5 μm，表面粗糙度Ra≤5 nm，反射率≥85%。安装杆直径≥3 mm，因瓦合金，直线度≤2 μm。</td></tr>
+<tr><td>激光器</td><td>为PSM提供照明光源。</td><td>波长635 nm，功率≥5 mW（光纤耦合输出），功率稳定性≤1% RMS，光谱宽度≤2 nm，单模，FC/PC或SMA905接口。</td></tr>
+<tr><td>PF成像光纤</td><td>将PSM像面的光斑图像中继至相机，同时导入激光。</td><td>多模阶跃折射率光纤，纤芯≤10 μm，NA需≥PSM物方NA，长度1.5 m，SMA905转C-Mount接口，损耗≤0.5 dB/m。</td></tr>
+<tr><td>可见光相机</td><td>接收光斑图像，为共焦调节提供视觉反馈。</td><td>单色CMOS/CCD，像素≤3.45 μm，≥500万像素，动态范围≥60 dB，C-Mount接口，帧率≥15 fps。</td></tr>
+<tr><td>收集镜（CL）</td><td>多层钼硅膜反射镜，通过平行双V槽+销钉定位安装。本方案假设CL已镀有可见光（635 nm）高反膜层，反射率≥80%。其PF点已通过离线标定与机械基准关联。</td><td>曲率半径等光学参数已确定，PF点相对于定位基准的矢量已精密标定（精度≤±2 μm）。可见光波段反射率≥80%，面形误差PV≤λ/10 @635 nm。</td></tr>
+<tr><td>平行双V槽+销钉机构</td><td>用于精确定位CL及转接工装。</td><td>V槽平面度≤0.002 mm，平行度≤0.003 mm，销钉孔配合H7/g6，重复定位精度≤±5 μm。</td></tr>
+</table>
+
+<h2>4. 激光器波长选择</h2>
+<p><span class="highlight">为什么优选635 nm：</span></p>
+<ol>
+<li><span class="highlight">人眼视觉灵敏度：</span>人眼光谱光视效率函数（明视觉）峰值约为555 nm（绿色）。在红光波段，635 nm的人眼相对灵敏度约为650 nm的2~3倍，约为670 nm的5倍以上。因此在同等辐射功率下，635 nm激光比650/660 nm激光在人眼中亮度高约2~3倍，更易于装调过程中肉眼观察和判断光斑形态。</li>
+<li><span class="highlight">可见光对准兼容性：</span>EUV工作波长为13.5 nm，无法直接用于可见光装调。635 nm处于可见光红-橙区域（人眼敏感区），是精密光学装调领域广泛采用的基准波长之一。</li>
+<li><span class="highlight">膜系匹配性：</span>定心球面镜、PF靶球以及CL的可见光膜层均可在635 nm波段实现高反射率。635 nm介质高反膜工艺成熟，反射率可达90%以上，成本低、可靠性高。</li>
+<li><span class="highlight">激光器可获得性：</span>635 nm半导体激光器技术成熟，单模光纤耦合输出功率≥5 mW的模块供应充足。</li>
+<li><span class="highlight">其他可见光波长的可行性分析：</span>
+<table>
+<tr><th>候选波长</th><th>优势</th><th>劣势</th><th>是否可选</th></tr>
+<tr><td>532 nm（绿光）</td><td>人眼最敏感，亮度最高</td><td>散斑干扰严重，膜系需重新设计</td><td>可选但不推荐</td></tr>
+<tr><td>650/660 nm（深红）</td><td>成本低，供应最广泛</td><td>人眼灵敏度低，装调效率降低</td><td>可选但非优选</td></tr>
+<tr><td>405 nm（紫光）</td><td>短波长，衍射极限光斑更小</td><td>人眼灵敏度极低，有光化学风险</td><td>不可选</td></tr>
+<tr><td>780/850 nm（近红外）</td><td>激光器成本低</td><td>不可见，无法肉眼观察</td><td>不可选</td></tr>
+</table>
+</li>
+<li><span class="highlight">结论：</span>综合人眼灵敏度、膜系成熟度、器件可获得性及装调操作便利性，优选635 nm。532 nm的散斑问题在光斑质心定位中尤为突出——散斑对比度高会导致质心提取抖动增大（可达0.2~0.5像素），直接降低定位精度，而635 nm半导体激光器的相干长度较短，散斑对比度显著低于DPSS绿光激光器。因此，635 nm是最优选择。</li>
+</ol>
+
+<h2>5. 总体装调阶段划分</h2>
+<ul>
+<li><span class="highlight">阶段一：标定光源腔体IF点。</span>定心球面镜转接工装安装于V槽接口，PSM通过调节机构共焦标定真实IF点并锁定，拆除工装。</li>
+<li><span class="highlight">阶段二：收集镜安装与靶球定位腔体PF点。</span>CL通过同一V槽接口安装就位，移入PF靶球，通过三维位移台调节靶球X/Y使光斑居中，再沿Z轴往复微调至光斑最小且居中，此时靶球球心即位于CL的PF点，锁定靶球并记录坐标。</li>
+<li><span class="highlight">阶段三：锁紧复测与精度验证。</span>锁紧收集镜，复测光斑稳定性，验证对准精度。</li>
+</ul>
+
+<h2>6. 定心球面镜球心与IF点重合的机械保证</h2>
+<p>定心球面镜通过转接工装安装于收集镜接口（平行双V槽+销钉），其球心与腔体理论IF点的重合由以下机械设计保证：</p>
+<ul>
+<li><span class="highlight">接口基准统一：</span>转接工装的底部定位面（V槽配合面和销钉孔）与收集镜完全相同，利用同一套V槽和销钉定位，确保重复拆装后空间位置一致。</li>
+<li><span class="highlight">工装精度设计：</span>工装采用因瓦合金制造，关键尺寸公差控制在±0.005 mm以内。球面镜安装座的位置相对于工装底部基准面经精密标定，其理论位置由IF点坐标和接口基准面坐标计算得出。</li>
+<li><span class="highlight">首次校准与锁死：</span>工装上设有微调机构（差分顶丝或楔形垫片），首次安装时利用PSM共焦信号进行在线校准，使球心精确位于IF点，然后锁死微调机构并注入固定胶。此后工装成为“IF点参考件”，重复拆装不再需要重新校准。</li>
+<li><span class="highlight">热稳定性：</span>因瓦合金的热膨胀系数极低（≤1.5×10⁻⁶/K），在装调环境温度（22±0.5℃）下，工装热变形引起的球心漂移可忽略不计。</li>
+</ul>
+<p>通过以上措施，定心球面镜球心与腔体IF点的最终偏差可控制在≤±30 μm以内，满足IF点标定误差预算要求。</p>
+
+<h2>7. CL与Vessel六自由度偏差计算方法</h2>
+<p>CL（收集镜）相对于vessel（光源腔体）在X/Y/Z、Rx/Ry/Rz六个自由度的偏差，通过以下方法计算：</p>
+<h3>7.1 坐标系统定义</h3>
+<ul>
+<li>以腔体V槽和销钉接口为基准，建立<span class="highlight">腔体坐标系 {V}</span>：原点位于销钉孔中心，X轴沿两V槽对称中心线，Y轴垂直于V槽底面向上，Z轴按右手定则确定。</li>
+<li><span class="highlight">CL坐标系 {C}</span>：以CL的PF点为原点，定位基准面（V槽配合面和销钉孔）为参考。</li>
+</ul>
+<h3>7.2 平动偏差（X/Y/Z）计算</h3>
+<p><span class="highlight">方法一——离线标定法（主方法）：</span>CL在其独立坐标系{C}中的PF点坐标通过离线干涉测量或坐标测量机（CMM）精密标定，精度≤±2 μm。CL安装于V槽后，PF点在{V}中的坐标为：</p>
+<p class="formula">P_PF^V = T_C^V · P_PF^C</p>
+<p>平动偏差 ΔX, ΔY, ΔZ 为实际测量值与设计值的差值。其中ΔX, ΔY通过阶段二靶球定位时的光斑质心偏移量反算；ΔZ通过靶球Z向调节量与设计位置的差值直接获得（因自准直共焦法定位的Z坐标即为PF点真实位置，与设计Z坐标比较即得ΔZ）。</p>
+<h3>7.3 角度偏差（Rx/Ry/Rz）计算</h3>
+<ul>
+<li><span class="highlight">Rx, Ry（俯仰/偏摆）：</span>光斑质心偏移法或自准直仪法。由光斑质心偏移量和CL焦距f_CL可解算Rx和Ry。</li>
+<li><span class="highlight">Rz（绕Z轴旋转）：</span>由销钉与孔的配合间隙决定。H7/g6配合最大间隙约0.024 mm，L_pin≈100 mm时，Rz_max≈0.24 mrad。实测通过CMM获得。</li>
+</ul>
+<h3>7.4 综合偏差求解流程</h3>
+<ol>
+<li>CL离线标定：记录CL坐标系{C}中PF点坐标及定位基准面参数。</li>
+<li>CL安装于V槽。</li>
+<li>利用PSM+靶球自准直共焦系统，获取靶球位于PF点时的光斑质心(X, Y)和位移台Z坐标。</li>
+<li>由光斑质心偏移反算ΔX, ΔY；由Z坐标与设计值之差得ΔZ。</li>
+<li>由ΔX, ΔY结合CL焦距f_CL解算Rx, Ry（或采用自准直仪直接测量）。</li>
+<li>通过CMM或销钉间隙分析法确定Rz。</li>
+<li>输出六自由度偏差向量 [ΔX, ΔY, ΔZ, Rx, Ry, Rz]。</li>
+</ol>
+
+<h2>8. 详细操作SOP</h2>
+<h3>8.1 阶段一：标定光源腔体IF点</h3>
+<ol>
+<li>安装定心球面镜转接工装：工装底部具有与CL完全相同的平行双V槽配合面和销钉孔，以相同方式落座于腔体V槽上，销钉插入孔中定位，按规定力矩锁紧。</li>
+<li>架设PSM及调节机构：将PSM安装于三维平移+角位移组合台上，再将组合台固定于腔体外侧稳定基座。初步调节平移和角度，使PSM大致对准球面镜。</li>
+<li>粗调PSM位置与姿态：打开激光器，通过相机观察反射光斑。调节PSM的三维平移和角度，使光斑进入相机视场并大致居中。</li>
+<li>精调至共焦状态：精细调节PSM的轴向位置（调焦），使光斑达到最小（艾里斑形态），此时PSM聚焦点与球面镜球心（即IF点）精确共轭。确认光斑质心位于视场中心。</li>
+<li>锁定PSM并记录：锁紧PSM调节机构的所有自由度，再次确认光斑状态不变。记录相机图像作为基准。此时PSM位置即为腔体真实IF点的光学基准。</li>
+<li>拆除定心球面镜转接工装：小心拆下转接工装，不触碰PSM及调节机构。</li>
+</ol>
+<h3>8.2 阶段二：收集镜安装与靶球定位腔体PF点</h3>
+<ol>
+<li>安装收集镜：将CL以相同方式安装于同一V槽接口，销钉定位，按规定力矩锁紧。</li>
+<li>安装PF靶球及位移台：将靶球通过安装杆固定于三维位移台上，位移台安装于腔体外部独立支架。初步调节靶球位置至理论PF点附近。</li>
+<li>横向对准：在PSM相机中观察返回光斑，调节靶球X/Y位移台，使光斑质心位于视场中心（居中判据：质心偏离中心≤1像素）。</li>
+<li>轴向精调至最小光斑：沿Z轴缓慢移动靶球，先向一个方向移动观察光斑直径变化趋势，找到光斑变小的方向后，往复微调，直至光斑直径达到最小。使用高斯拟合算法实时计算光斑FWHM，判断极小值。</li>
+<li>锁定靶球并记录：确认光斑最小且居中后，锁紧靶球位移台。记录此时光斑质心坐标(X₀, Y₀)、光斑直径D_min及位移台读数，该位置即为腔体真实PF点。</li>
+</ol>
+<h3>8.3 阶段三：锁紧复测与精度验证</h3>
+<ul>
+<li><span class="highlight">基准记录：</span>阶段二锁定靶球时，记录光斑质心(X₀, Y₀)和靶球位移台坐标。</li>
+<li><span class="highlight">锁紧偏差：</span>锁紧CL后复测光斑质心，计算偏移Δr，换算物方PF点偏差δ = Δr/M。</li>
+<li><span class="highlight">六自由度偏差计算：</span>按照第7节方法计算CL相对于vessel的六自由度偏差[ΔX, ΔY, ΔZ, Rx, Ry, Rz]。</li>
+<li><span class="highlight">长期稳定性：</span>24小时内每4小时记录一次光斑质心，漂移量应≤2 μm。</li>
+<li><span class="highlight">坐标重复性：</span>解锁靶球位移台并重新执行横向对准和轴向最小光斑寻找，重复3次，Z坐标偏差≤3 μm。</li>
+</ul>
+
+<h2>9. 参数确定逻辑</h2>
+<table>
+<tr><th>步骤</th><th>参数</th><th>确定方法</th></tr>
+<tr><td>①</td><td>IF点空间坐标</td><td>由腔体光学设计确定，或通过机械测量标定。</td></tr>
+<tr><td>②</td><td>定心球面镜曲率半径R</td><td>R = IF点到球面镜表面的轴向距离，由机械几何直接计算得出。</td></tr>
+<tr><td>③</td><td>PSM所需工作距离WD_req</td><td>WD_req = R + d_safe（d_safe≥20 mm）。</td></tr>
+<tr><td>④</td><td>PSM物方NA</td><td>根据自准直共焦光路中轴向定位灵敏度需求（δz）及CL在PF点的会聚NA确定。</td></tr>
+<tr><td>⑤</td><td>定心球面镜口径Ds</td><td>D_beam = 2×R×NA，Ds = 1.1×D_beam。</td></tr>
+<tr><td>⑥</td><td>PSM焦距f</td><td>f≈M×WD_req。</td></tr>
+<tr><td>⑦</td><td>PSM调节机构指标</td><td>行程覆盖机械偏差+调节余量；分辨率满足共焦精细调节需求；锁紧稳定性满足长期不漂移要求。</td></tr>
+<tr><td>⑧</td><td>靶球位移台指标</td><td>行程覆盖安装偏差+调节范围；分辨率≤灵敏度/10；锁紧漂移远小于定位误差预算。</td></tr>
+</table>
+
+<h2>10. 对准精度测量方案</h2>
+<ul>
+<li><span class="highlight">基准记录：</span>阶段二锁定靶球时，记录光斑质心(X₀,Y₀)和靶球位移台坐标。</li>
+<li><span class="highlight">锁紧偏差：</span>锁紧CL后复测光斑质心，计算偏移Δr，换算物方PF点偏差δ = Δr/M。</li>
+<li><span class="highlight">六自由度偏差：</span>按第7节方法计算CL相对于vessel的[ΔX, ΔY, ΔZ, Rx, Ry, Rz]。</li>
+<li><span class="highlight">长期稳定性：</span>24小时内每4小时记录一次光斑质心，漂移量应≤2 μm。</li>
+<li><span class="highlight">坐标重复性：</span>解锁靶球位移台并重新定位PF点，重复3次，坐标偏差≤3 μm。</li>
+</ul>
+
+<h2>11. 工装设计与固定方式</h2>
+<table>
+<tr><th>工装名称</th><th>安装位置</th><th>固定方式与材料建议</th></tr>
+<tr><td>PSM固定工装</td><td>腔体外侧稳定基座</td><td>钢制底座，膨胀螺栓或压板固定，连接面平面度≤0.01 mm。上部安装PSM调节机构。</td></tr>
+<tr><td>PSM调节机构</td><td>PSM固定工装与PSM之间</td><td>三维平移+角位移组合台，螺栓连接。锁紧后稳定性达标。</td></tr>
+<tr><td>定心球面镜转接工装</td><td>腔体平行双V槽+销钉接口</td><td>因瓦合金，底部与CL完全相同，上部安装球面镜。重复拆装误差≤5 μm。</td></tr>
+<tr><td>PF靶球三维位移台</td><td>腔体外部独立支架</td><td>螺栓固定，三轴正交偏差≤10″，带机械锁紧。</td></tr>
+<tr><td>PF靶球支架</td><td>腔体外部独立基座</td><td>刚性支架，与位移台底部接口匹配，刚度≥10 N/μm。</td></tr>
+</table>
+
+<!-- 任务清单 -->
+<h1>任务清单（版本①：±1 mm/±1 mrad，CL可见光高反）</h1>
+<p>周期：60天完成全部采购下单</p>
+
+<table class="task-table">
+<tr><th>序</th><th>类别</th><th>任务</th><th>执行动作与参数确定方法（含详细计算逻辑与光学约束）</th><th>输入/输出</th><th>耦合</th><th>负责</th><th>天</th></tr>
+<tr><td>1</td><td colspan="7" style="font-weight:bold;background:#eee;">1. 系统精度分解</td></tr>
+<tr>
+<td>1.1</td><td>系统</td><td>误差预算与靶球定位精度确认</td>
+<td>
+<span class="highlight">【误差源识别】</span><br>
+① 平行双V槽+销钉重复定位误差 e₁ = ±15 μm<br>
+<span class="highlight">确定依据：</span>V槽平面度≤0.002 mm，平行度≤0.003 mm，销钉孔配合H7/g6，径向间隙典型值0.005~0.024 mm，线接触V槽定位的重复性经验值取±15 μm。<br>
+<br>
+② CL离线标定误差 e₂ = ±10 μm<br>
+<span class="highlight">确定依据：</span>CL的PF点相对于定位基准面的矢量通过CMM或激光干涉仪离线标定。现代CMM测量不确定度可达±(1.0+L/350) μm，在L≤200 mm时约±1.6 μm，考虑温度波动（22±0.5℃）、夹具应力释放等因素，保守取±10 μm。<br>
+<br>
+③ PSM标定IF点误差 e₃ = ±20 μm<br>
+<span class="highlight">确定依据：</span>包含PSM调焦分辨率(1 μm)、共焦判别不确定性(约5 μm)、球面镜球面度(λ/10≈63.5 nm可忽略)以及环境扰动(振动、气流)。综合取±20 μm。<br>
+<br>
+④ 靶球自准直共焦定位误差 e₄ = ±5 μm<br>
+<span class="highlight">确定依据：</span>自准直共焦法利用CL在PF点形成的会聚球面波与靶球球心共心时反射光斑最小的原理。CL在PF点处的会聚光束NA≈0.05（假设f_CL=200 mm, F/#=10），靶球球心轴向偏移Δz引起的返回光斑离焦量经PSM放大后，像面光斑直径变化率约为 dD/d(Δz) ≈ 2×M×NA_PF ≈ 2×0.2×0.05 = 0.02 μm/μm，即每微米偏移引起像面20 nm变化，相机像素3.45 μm，通过亚像素拟合可分辨<0.1像素，对应物方灵敏度<0.5 μm。保守估计定位误差≤±5 μm。<br>
+<br>
+⑤ 环境漂移误差 e₅ = ±20 μm<br>
+<span class="highlight">确定依据：</span>24小时内温度波动±0.5℃引起的热膨胀（钢：α≈11.5×10⁻⁶/K，光程约2 m→ΔL≈23 μm；因瓦合金：α≤1.5×10⁻⁶/K→ΔL≈3 μm）。考虑气流扰动和振动，综合取±20 μm。<br>
+<br>
+<span class="highlight">【误差合成】</span><br>
+总允许误差：E_total = 1000 μm<br>
+RSS合成：E_total² = e₁² + e₂² + e₃² + e₄² + e₅²<br>
+= 15² + 10² + 20² + 5² + 20² = 225 + 100 + 400 + 25 + 400 = 1150<br>
+√1150 ≈ 33.9 μm ≪ 1000 μm<br>
+误差预算充裕，满足±1 mm要求，主要余量用于抵消未建模误差及工程裕度。
+</td>
+<td>输入：总精度1000 μm<br>输出：误差预算确认</td><td>先决</td><td>系统/光学</td><td>1</td>
+</tr>
+<tr><td>2</td><td colspan="7" style="font-weight:bold;background:#eee;">2. 机械几何参数确定</td></tr>
+<tr><td>2.1</td><td>机械</td><td>确认IF点与接口位置</td><td>从机械设计图纸获取IF点空间坐标及V槽接口基准面坐标。IF点坐标是后续所有几何计算的基准原点。<br><span class="highlight">光学约束：</span>IF点坐标误差直接影响R的计算精度。要求机械图纸标注精度≤±0.1 mm。</td><td>输入：机械图纸<br>输出：IF点坐标，接口基准面坐标</td><td>独立</td><td>机械/光学</td><td>1</td>
+</tr>
+<tr><td>2.2</td><td>机械</td><td>确定定心球面镜曲率半径R</td><td>R = IF点到球面镜表面的轴向距离。示例：IF点距V槽基准面100 mm，转接工装厚度20 mm，R = 80 mm。<br><span class="highlight">光学约束：</span>球心必须与IF点重合，R公差≤±0.08 mm（0.1%）。</td><td>输入：IF点坐标，接口坐标<br>输出：R=80 mm</td><td>依赖2.1</td><td>机械/光学</td><td>0.5</td>
+</tr>
+<tr><td>2.3</td><td>机械</td><td>确定PSM所需工作距离WD_req</td><td>d_safe = 20 mm。WD_req = R + d_safe = 100 mm。<br><span class="highlight">光学约束：</span>WD_req为PSM选型硬约束，必须≥100 mm。</td><td>输入：R=80 mm<br>输出：WD_req=100 mm</td><td>依赖2.2</td><td>机械/光学</td><td>0.5</td>
+</tr>
+<tr><td>3</td><td colspan="7" style="font-weight:bold;background:#eee;">3. 靶球兼容性确认与位移台需求</td></tr>
+<tr><td>3.1</td><td>光学</td><td>靶球对收集镜会聚光锥的遮挡分析</td><td>CL在PF点会聚光锥直径约(f_CL/F/#)×离焦量，在焦点附近为衍射极限尺寸。靶球直径12 mm远大于光锥直径，完全截获光束，自准直效率高。<br><span class="highlight">光学约束：</span>靶球球度≤0.5 μm以保证反射波前共心性。</td><td>输出：兼容性确认</td><td>独立</td><td>光学</td><td>0.5</td>
+</tr>
+<tr><td>3.2</td><td>机械</td><td>确定靶球位移台需求</td><td>行程≥±5 mm（覆盖安装偏差±2 mm+调节范围±1 mm），负载≥100 g。分辨率需满足共焦法轴向灵敏度需求（亚微米），取≤1 μm。重复定位精度≤0.5 μm，正交性≤10″。<br><span class="highlight">光学约束：</span>分辨率需≤定位精度的1/3，即≤1.7 μm，取1 μm。</td><td>输出：位移台选型要求</td><td>依赖靶球尺寸</td><td>机械/光学</td><td>0.5</td>
+</tr>
+<tr><td>3.3</td><td>机械</td><td>确定PSM调节机构需求</td><td>平移行程≥±10 mm，角度≥±5°。平移分辨率≤10 μm，角度分辨率≤0.01°，锁紧漂移≤2 μm/0.002°。<br><span class="highlight">光学约束：</span>分辨率需保证IF点处横向偏移≤4 μm。</td><td>输出：调节机构选型要求</td><td>依赖PSM外形</td><td>机械/光学</td><td>0.5</td>
+</tr>
+<tr><td>4</td><td colspan="7" style="font-weight:bold;background:#eee;">4. 光学参数设计</td></tr>
+<tr><td>4.1</td><td>光学</td><td>确定PSM成像放大率M与相机像素</td><td>相机像素=3.45 μm。横向位移灵敏度需满足误差预算中靶球横向定位需求（<5 μm）。取M = 0.2，则物方5 μm位移对应像面1 μm，可通过亚像素（0.1像素=0.345 μm）分辨，满足要求。<br><span class="highlight">光学约束：</span>M同时影响视场和轴向灵敏度，取M=0.2平衡。</td><td>输出：M=0.2</td><td>独立</td><td>光学</td><td>0.5</td>
+</tr>
+<tr><td>4.2</td><td>光学</td><td>确定PSM物方NA</td><td>PSM物方NA主要影响IF点标定时的共焦信号锐利度。取NA=0.2，配合工作距离100 mm，保证衍射受限光斑可分辨。<br><span class="highlight">光学约束：</span>NA需≤0.25以兼容100 mm工作距离的物镜设计。</td><td>输出：NA=0.2</td><td>依赖WD</td><td>光学</td><td>0.5</td>
+</tr>
+<tr><td>4.3</td><td>光学</td><td>确定PSM工作距离WD与焦距f</td><td>WD = 100 mm。f ≈ M×WD = 0.2×100 = 20 mm。</td><td>输出：WD=100 mm, f=20 mm</td><td>依赖M</td><td>光学</td><td>0.5</td>
+</tr>
+<tr><td>4.4</td><td>光学</td><td>计算定心球面镜曲率半径R</td><td>R = WD - d_safe = 80 mm，公差±0.08 mm。</td><td>输出：R=80 mm</td><td>依赖WD</td><td>光学</td><td>0.5</td>
+</tr>
+<tr><td>4.5</td><td>光学</td><td>计算定心球面镜口径Ds</td><td>D_beam = 2×R×NA = 2×80×0.2=32 mm。Ds=1.1×32=35.2 mm→取40 mm。</td><td>输出：Ds=40 mm</td><td>依赖R,NA</td><td>光学</td><td>0.5</td>
+</tr>
+<tr><td>4.6</td><td>光学</td><td>确定激光器波长</td><td>优选635 nm，论证同方案第4节。</td><td>输出：635±5 nm</td><td>可并行</td><td>光学</td><td>0.5</td>
+</tr>
+<tr><td>4.7</td><td>光学</td><td>激光器功率与稳定性</td><td>≥5 mW，≤1% RMS。CL可见光反射率≥80%，链路效率高，信噪比充裕。</td><td>输出</td><td>依赖CL膜层</td><td>光学</td><td>0.5</td>
+</tr>
+<tr><td>4.8</td><td>光学</td><td>激光器光谱/模式</td><td>FWHM≤2 nm，单模。</td><td>输出</td><td>依赖NA</td><td>光学</td><td>0.5</td>
+</tr>
+<tr><td>4.9</td><td>光学</td><td>PF成像光纤参数确定</td><td>纤芯≤10 μm，NA≥PSM NA(0.2)，取0.22。长度1.5 m。</td><td>输出</td><td>依赖NA</td><td>光学</td><td>0.5</td>
+</tr>
+<tr><td>6</td><td colspan="7" style="font-weight:bold;background:#eee;">6. 器件选型与采购</td></tr>
+<tr><td>6.1</td><td>选型</td><td>PSM供应商/定制</td><td>按NA=0.2, WD=100 mm, M=0.2采购或定制。</td><td>PSM订单</td><td>依赖4.2,4.3</td><td>采购</td><td>5</td>
+</tr>
+<tr><td>6.2</td><td>选型</td><td>定心球面镜加工</td><td>R=80±0.08 mm, Ds=40 mm, 面形λ/10, 镀635 nm高反膜。</td><td>订单</td><td>依赖4.4,4.5</td><td>采购</td><td>3</td>
+</tr>
+<tr><td>6.3</td><td>选型</td><td>PF靶球采购</td><td>直径12 mm, 球度≤0.5 μm, Ra≤5 nm, R≥85%@635 nm。</td><td>订单</td><td>依赖4.6</td><td>采购</td><td>3</td>
+</tr>
+<tr><td>6.4</td><td>选型</td><td>激光器采购</td><td>635 nm, ≥5 mW, ≤1% RMS, FWHM≤2 nm。</td><td>订单</td><td>依赖4.6-4.8</td><td>采购</td><td>3</td>
+</tr>
+<tr><td>6.5</td><td>选型</td><td>PF成像光纤采购</td><td>纤芯≤10 μm, NA≥0.22, 1.5 m。</td><td>订单</td><td>依赖4.9</td><td>采购</td><td>3</td>
+</tr>
+<tr><td>6.6</td><td>选型</td><td>可见光相机采购</td><td>像素≤3.45 μm, ≥500万像素, 动态范围≥60 dB。</td><td>订单</td><td>依赖4.1</td><td>采购</td><td>2</td>
+</tr>
+<tr><td>6.7</td><td>选型</td><td>精密位移台采购</td><td>行程≥±5 mm, 分辨率≤1 μm, 重复性≤0.5 μm, 负载≥100 g。</td><td>订单</td><td>依赖3.2</td><td>采购</td><td>2</td>
+</tr>
+<tr><td>7</td><td colspan="7" style="font-weight:bold;background:#eee;">7. 工装需求与设计</td></tr>
+<tr><td>7.1</td><td>需求</td><td>PSM固定工装</td><td>5自由度调节，适配PSM外形，与腔体外部基座连接。</td><td>任务书</td><td>依赖PSM外形</td><td>机械</td><td>1</td>
+</tr>
+<tr><td>7.2</td><td>需求</td><td>定心球面镜转接工装</td><td>底部与CL相同的平行双V槽+销钉定位；上部安装球面镜(R80/D40)，微调机构±1 mm，因瓦合金。</td><td>任务书</td><td>依赖4.4,4.5</td><td>机械</td><td>2</td>
+</tr>
+<tr><td>7.3</td><td>需求</td><td>PF靶球支架与安装杆</td><td>独立支架，刚度≥10 N/μm，连接位移台。安装杆与靶球焊接/螺纹连接，直线度≤2 μm。</td><td>任务书</td><td>依赖位移台尺寸</td><td>机械</td><td>1</td>
+</tr>
+<tr><td>7.4</td><td>需求</td><td>向V槽负责方提资</td><td>平行双V槽+销钉重复定位精度≤±5 μm。</td><td>精度需求文件</td><td>来自1.1</td><td>系统</td><td>0.5</td>
+</tr>
+<tr><td>8</td><td colspan="7" style="font-weight:bold;background:#eee;">8. 机械详细设计</td></tr>
+<tr><td>8.1</td><td>设计</td><td>PSM固定工装设计</td><td>三维建模，工程图，公差标注。</td><td>图纸</td><td>依赖7.1</td><td>机械</td><td>4</td>
+</tr>
+<tr><td>8.2</td><td>设计</td><td>定心球面镜转接工装设计</td><td>微调锁死机构，公差分析确保球心位置≤±50 μm。</td><td>图纸</td><td>依赖7.2</td><td>机械</td><td>5</td>
+</tr>
+<tr><td>8.3</td><td>设计</td><td>PF靶球支架设计</td><td>减振设计，适配位移台接口。</td><td>图纸</td><td>依赖7.3</td><td>机械</td><td>2</td>
+</tr>
+<tr><td>8.4</td><td>评审</td><td>图纸评审冻结</td><td>会签。</td><td>签字版图纸</td><td>依赖8.1-8.3</td><td>项目组</td><td>1</td>
+</tr>
+<tr><td>9</td><td colspan="7" style="font-weight:bold;background:#eee;">9. 采购下单</td></tr>
+<tr><td>9.1</td><td>采购</td><td>长周期物料下单</td><td>PSM、球面镜、靶球、激光器、光纤，第12天前。</td><td>订单</td><td>选型确认后</td><td>采购</td><td>2</td>
+</tr>
+<tr><td>9.2</td><td>采购</td><td>标准件及工装合同</td><td>相机、位移台、工装外协，第18天前。</td><td>订单</td><td>图纸冻结后</td><td>采购</td><td>2</td>
+</tr>
+</table>
+<p><span class="highlight">里程碑：</span>第18天全部采购下单；第38天工装加工完成；第45天物料齐套。</p>
+
+<!-- 技术规格书 -->
+<h1>技术规格书（版本①：±1 mm/±1 mrad，CL可见光高反）</h1>
+
+<h2>1. PSM（点光源显微仪）</h2>
+<table class="spec-table">
+<tr><th>参数</th><th>规格要求</th><th>确认方式/计算逻辑</th><th>含义说明</th><th>参数作用</th><th>验收标准</th></tr>
+<tr><td>物方NA</td><td>≥0.2</td><td>共焦信号锐利度与工作距离平衡</td><td>物方数值孔径</td><td>影响共焦判别灵敏度</td><td>测角法或数值孔径计验证</td></tr>
+<tr><td>工作距离WD</td><td>≥100 mm</td><td>R(80 mm)+d_safe(20 mm)</td><td>物镜前端到IF点的距离</td><td>避免干涉</td><td>用平面镜+位移台实测</td></tr>
+<tr><td>成像放大率M</td><td>0.2</td><td>横向灵敏度与视场平衡</td><td>像面与物面尺寸比</td><td>决定位移反映</td><td>用标定靶实测</td></tr>
+<tr><td>焦距f</td><td>≈20 mm</td><td>f≈M×WD</td><td>物镜焦距</td><td>系统放大率</td><td>推算验证</td></tr>
+<tr><td>调焦分辨率</td><td>≤1 μm</td><td>精密共焦调节</td><td>最小调焦步长</td><td>轴向定位</td><td>位移台测量</td></tr>
+<tr><td>光斑质心精度</td><td>≤0.1像素</td><td>亚像素算法</td><td>质心重复性</td><td>横向定位</td><td>100帧标准差</td></tr>
+<tr><td>照明接口</td><td>SMA905</td><td>与光纤匹配</td><td>光纤接口</td><td>稳定连接</td><td>机械检查</td></tr>
+<tr><td>波像差RMS</td><td>≤λ/14</td><td>衍射极限</td><td>成像质量</td><td>光斑质量</td><td>干涉仪</td></tr>
+</table>
+
+<h2>2. PSM调节机构（三维平移台+角位移台）</h2>
+<table class="spec-table">
+<tr><th>参数</th><th>规格要求</th><th>确认方式/计算逻辑</th><th>含义说明</th><th>参数作用</th><th>验收标准</th></tr>
+<tr><td>平移行程</td><td>≥±10 mm</td><td>覆盖机械偏差</td><td>X/Y/Z移动范围</td><td>对准IF点</td><td>位移台读数</td></tr>
+<tr><td>角度行程</td><td>≥±5°</td><td>覆盖角度偏差</td><td>俯仰/偏摆</td><td>调整指向</td><td>角度测量</td></tr>
+<tr><td>平移分辨率</td><td>≤10 μm</td><td>优于调焦分辨率10倍</td><td>最小步长</td><td>精细调节</td><td>电感测微仪</td></tr>
+<tr><td>角度分辨率</td><td>≤0.01°</td><td>IF点横向偏移≤4 μm</td><td>最小角度</td><td>光斑位置</td><td>自准直仪</td></tr>
+<tr><td>锁紧平移漂移</td><td>≤2 μm/24h</td><td>远小于e₃</td><td>稳定性</td><td>IF点基准</td><td>监测</td></tr>
+<tr><td>锁紧角度漂移</td><td>≤0.002°/24h</td><td>横向偏移≤2 μm</td><td>稳定性</td><td>指向稳定</td><td>监测</td></tr>
+</table>
+
+<h2>3. PF靶球精密三维位移台</h2>
+<table class="spec-table">
+<tr><th>参数</th><th>规格要求</th><th>确认方式/计算逻辑</th><th>含义说明</th><th>参数作用</th><th>验收标准</th></tr>
+<tr><td>行程</td><td>≥±5 mm</td><td>安装偏差+调节</td><td>X/Y/Z移动范围</td><td>到达PF点</td><td>读数验证</td></tr>
+<tr><td>分辨率</td><td>≤1 μm</td><td>≤共焦定位精度/3</td><td>最小步长</td><td>精细定位</td><td>电容传感器</td></tr>
+<tr><td>重复定位精度</td><td>≤0.5 μm</td><td>保证一致性</td><td>重复性</td><td>可重复定位</td><td>多次测量</td></tr>
+<tr><td>正交性</td><td>≤10″</td><td>减少串扰</td><td>垂直度</td><td>调节独立</td><td>光学角规</td></tr>
+<tr><td>负载</td><td>≥100 g</td><td>3倍安全系数</td><td>承载</td><td>稳定工作</td><td>加载测试</td></tr>
+<tr><td>锁紧漂移</td><td>≤0.5 μm/24h</td><td>远小于误差预算</td><td>稳定性</td><td>PF点稳定</td><td>监测</td></tr>
+</table>
+
+<h2>4. 定心球面镜</h2>
+<table class="spec-table">
+<tr><th>参数</th><th>规格要求</th><th>确认方式/计算逻辑</th><th>含义说明</th><th>参数作用</th><th>验收标准</th></tr>
+<tr><td>曲率半径R</td><td>80±0.08 mm</td><td>由几何决定</td><td>球面半径</td><td>球心在IF点</td><td>干涉仪</td></tr>
+<tr><td>口径Ds</td><td>40 mm</td><td>2.2×R×NA</td><td>通光直径</td><td>截获光束</td><td>机械测量</td></tr>
+<tr><td>面形PV</td><td>≤λ/10</td><td>衍射极限</td><td>面形误差</td><td>波前质量</td><td>干涉仪</td></tr>
+<tr><td>镀膜反射率</td><td>≥90%@635 nm</td><td>波长匹配</td><td>反射效率</td><td>回光强度</td><td>分光光度计</td></tr>
+</table>
+
+<h2>5. PF高反射靶球</h2>
+<table class="spec-table">
+<tr><th>参数</th><th>规格要求</th><th>确认方式/计算逻辑</th><th>含义说明</th><th>参数作用</th><th>验收标准</th></tr>
+<tr><td>直径</td><td>12±0.05 mm</td><td>已知条件</td><td>尺寸</td><td>模拟锡滴</td><td>显微镜</td></tr>
+<tr><td>球度</td><td>≤0.5 μm</td><td>精密加工</td><td>球面偏差</td><td>反射特性</td><td>圆度仪</td></tr>
+<tr><td>粗糙度Ra</td><td>≤5 nm</td><td>光学抛光</td><td>表面起伏</td><td>减少散射</td><td>白光干涉仪</td></tr>
+<tr><td>反射率</td><td>≥85%@635 nm</td><td>镀膜</td><td>反射比例</td><td>信噪比</td><td>反射率计</td></tr>
+</table>
+
+<h2>6. 激光器</h2>
+<table class="spec-table">
+<tr><th>参数</th><th>规格要求</th><th>确认方式/计算逻辑</th><th>含义说明</th><th>参数作用</th><th>验收标准</th></tr>
+<tr><td>波长</td><td>635±5 nm</td><td>与膜系匹配</td><td>颜色</td><td>高反射区</td><td>光谱仪</td></tr>
+<tr><td>功率</td><td>≥5 mW</td><td>链路预算充裕</td><td>输出功率</td><td>信噪比</td><td>光功率计</td></tr>
+<tr><td>稳定性</td><td>≤1% RMS</td><td>质心抖动</td><td>功率波动</td><td>质心精度</td><td>监测1h</td></tr>
+<tr><td>光谱宽度</td><td>≤2 nm</td><td>减小色差</td><td>纯度</td><td>光斑质量</td><td>光谱仪</td></tr>
+<tr><td>模式</td><td>单模</td><td>聚焦光斑</td><td>光束质量</td><td>点光源</td><td>M²分析</td></tr>
+</table>
+
+<h2>7. PF成像光纤</h2>
+<table class="spec-table">
+<tr><th>参数</th><th>规格要求</th><th>确认方式/计算逻辑</th><th>含义说明</th><th>参数作用</th><th>验收标准</th></tr>
+<tr><td>纤芯直径</td><td>≤10 μm</td><td>远小于光斑</td><td>传像</td><td>分辨力</td><td>显微镜</td></tr>
+<tr><td>NA</td><td>0.22±0.02</td><td>≥PSM NA 0.2</td><td>数值孔径</td><td>充满入瞳</td><td>远场法</td></tr>
+<tr><td>长度</td><td>1.5 m</td><td>布局</td><td>长度</td><td>连接</td><td>尺量</td></tr>
+<tr><td>接口</td><td>SMA905转C-Mount</td><td>匹配</td><td>接口</td><td>稳定连接</td><td>机械配合</td></tr>
+</table>
+
+<h2>8. 可见光相机</h2>
+<table class="spec-table">
+<tr><th>参数</th><th>规格要求</th><th>确认方式/计算逻辑</th><th>含义说明</th><th>参数作用</th><th>验收标准</th></tr>
+<tr><td>像素尺寸</td><td>≤3.45 μm</td><td>像面灵敏度</td><td>像素大小</td><td>最小位移</td><td>数据手册</td></tr>
+<tr><td>分辨率</td><td>≥500万像素</td><td>视场</td><td>总像素</td><td>观察光斑</td><td>数据手册</td></tr>
+<tr><td>动态范围</td><td>≥60 dB</td><td>避免饱和</td><td>灰度级</td><td>适应光强</td><td>实测</td></tr>
+<tr><td>接口</td><td>C-Mount</td><td>匹配光纤端</td><td>接口</td><td>物理连接</td><td>机械配合</td></tr>
+</table>
+
+<h2>9. 平行双V槽+销钉机构</h2>
+<table class="spec-table">
+<tr><th>参数</th><th>规格要求</th><th>确认方式/计算逻辑</th><th>含义说明</th><th>参数作用</th><th>验收标准</th></tr>
+<tr><td>V槽数量</td><td>2个，平行</td><td>设计要求</td><td>定位点</td><td>约束自由度</td><td>目视</td></tr>
+<tr><td>V槽平面度</td><td>≤0.002 mm</td><td>精密研磨</td><td>平整度</td><td>接触精度</td><td>干涉仪</td></tr>
+<tr><td>两V槽平行度</td><td>≤0.003 mm</td><td>精密加工</td><td>相对倾斜</td><td>CL姿态</td><td>三坐标</td></tr>
+<tr><td>销钉配合</td><td>H7/g6</td><td>标准配合</td><td>间隙</td><td>约束旋转</td><td>塞规</td></tr>
+<tr><td>重复定位精度</td><td>≤±5 μm</td><td>误差预算</td><td>拆装变化</td><td>位置一致</td><td>电感测微仪</td></tr>
+</table>
+
+<!-- 前置条件表 -->
+<h1>附录：前置条件汇总表</h1>
+<table>
+<tr><th>序号</th><th>类别</th><th>前置条件内容</th><th>数值/规格</th><th>来源/依据</th><th>影响范围</th></tr>
+<tr><td>P1</td><td>光学设计</td><td>PF-IF轴向设计距离</td><td>1886.927 mm</td><td>腔体光学设计</td><td>靶球定位范围</td></tr>
+<tr><td>P2</td><td>光学设计</td><td>收集镜焦距f_CL</td><td>200 mm（示例）</td><td>CL光学设计</td><td>光锥计算</td></tr>
+<tr><td>P3</td><td>光学设计</td><td>收集镜F/#</td><td>10（示例）</td><td>CL光学设计</td><td>光锥直径</td></tr>
+<tr><td>P4</td><td>光学设计</td><td>CL工作波长</td><td>13.5 nm（EUV）/ 635 nm（可见光装调）</td><td>EUV系统设计及本方案假设</td><td>装调光路可用性</td></tr>
+<tr><td>P5</td><td>光学设计</td><td>CL可见光反射率</td><td>≥80% @635 nm</td><td>CL膜系设计（本方案假设）</td><td>自准直光路信噪比</td></tr>
+<tr><td>P6</td><td>机械设计</td><td>腔体V槽接口形式</td><td>平行双V槽+销钉</td><td>机械设计</td><td>定位方式</td></tr>
+<tr><td>P7</td><td>机械设计</td><td>销钉孔配合等级</td><td>H7/g6</td><td>标准</td><td>Rz角度偏差</td></tr>
+<tr><td>P8</td><td>机械设计</td><td>V槽平面度</td><td>≤0.002 mm</td><td>加工要求</td><td>重复定位精度</td></tr>
+<tr><td>P9</td><td>机械设计</td><td>两V槽平行度</td><td>≤0.003 mm</td><td>加工要求</td><td>CL安装姿态</td></tr>
+<tr><td>P10</td><td>机械设计</td><td>V槽+销钉重复定位精度</td><td>≤±5 μm</td><td>误差预算</td><td>CL拆装一致性</td></tr>
+<tr><td>P11</td><td>机械设计</td><td>IF点空间坐标</td><td>由机械图纸获取</td><td>腔体设计</td><td>R、WD计算</td></tr>
+<tr><td>P12</td><td>机械设计</td><td>V槽接口基准面坐标</td><td>由机械图纸获取</td><td>腔体设计</td><td>转接工装设计</td></tr>
+<tr><td>P13</td><td>机械设计</td><td>安全间隙d_safe</td><td>≥20 mm</td><td>PSM物镜尺寸</td><td>WD_req下限</td></tr>
+<tr><td>P14</td><td>靶球</td><td>PF靶球直径范围</td><td>10~15 mm（典型12 mm）</td><td>锡滴模拟需求</td><td>遮挡分析</td></tr>
+<tr><td>P15</td><td>靶球</td><td>靶球曲率半径</td><td>5~7.5 mm</td><td>直径/2</td><td>共心定位原理</td></tr>
+<tr><td>P16</td><td>靶球</td><td>靶球球度</td><td>≤0.5 μm</td><td>加工要求</td><td>反射波前</td></tr>
+<tr><td>P17</td><td>靶球</td><td>表面粗糙度Ra</td><td>≤5 nm</td><td>光学抛光</td><td>散射损耗</td></tr>
+<tr><td>P18</td><td>靶球</td><td>反射率@635 nm</td><td>≥85%</td><td>镀膜要求</td><td>链路预算</td></tr>
+<tr><td>P19</td><td>靶球</td><td>安装杆直径</td><td>≥3 mm</td><td>刚度需求</td><td>位移台负载</td></tr>
+<tr><td>P20</td><td>靶球</td><td>靶球+杆总质量</td><td>约40 g</td><td>估算</td><td>负载需求</td></tr>
+<tr><td>P21</td><td>PSM系统</td><td>相机像素尺寸</td><td>≤3.45 μm</td><td>货架产品</td><td>M确定</td></tr>
+<tr><td>P22</td><td>PSM系统</td><td>像面可辨最小位移</td><td>≥2像素(6.9 μm)</td><td>Nyquist</td><td>M_min</td></tr>
+<tr><td>P23</td><td>PSM系统</td><td>PSM调焦分辨率</td><td>≤1 μm</td><td>工程需求</td><td>调节机构分辨率</td></tr>
+<tr><td>P24</td><td>PSM系统</td><td>PSM波像差</td><td>≤λ/14 RMS</td><td>衍射极限</td><td>选型</td></tr>
+<tr><td>P25</td><td>环境</td><td>装调环境温度</td><td>22±0.5℃</td><td>精密装调标准</td><td>热漂移</td></tr>
+<tr><td>P26</td><td>环境</td><td>因瓦合金热膨胀系数</td><td>≤1.5×10⁻⁶/K</td><td>材料手册</td><td>工装稳定性</td></tr>
+<tr><td>P27</td><td>环境</td><td>普通钢热膨胀系数</td><td>≈11.5×10⁻⁶/K</td><td>材料手册</td><td>漂移估算</td></tr>
+<tr><td>P28</td><td>精度要求</td><td>总允许位置误差</td><td>1000 μm（本版本）</td><td>系统要求</td><td>误差预算</td></tr>
+<tr><td>P29</td><td>精度要求</td><td>总允许姿态误差</td><td>1000 μrad（本版本）</td><td>系统要求</td><td>角度验证</td></tr>
+<tr><td>P30</td><td>CL离线标定</td><td>CL的PF点标定精度</td><td>≤±2 μm</td><td>CMM/干涉仪</td><td>误差预算e₂</td></tr>
+<tr><td>P31</td><td>工装设计</td><td>转接工装关键尺寸公差</td><td>≤±0.005 mm</td><td>加工能力</td><td>球心偏差控制</td></tr>
+</table>
+</body>
+</html>
